@@ -1,0 +1,369 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Montserrat:wght@300;400;700&display=swap');
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    line-height: 1.6;
+    color: #f5f5f5;
+    background-color: #1c1c1c;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    overflow: hidden;
+    padding: 25px 0;
+}
+
+h1, h2, h3 {
+    font-family: 'Cormorant Garamond', serif;
+    color: #b8860b;
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Header and Navigation */
+header {
+    background: #1c1c1c;
+    border-bottom: 1px solid #333333;
+    padding: 15px 0;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo a {
+    font-size: 32px;
+    font-weight: 700;
+    color: #f5f5f5;
+    text-decoration: none;
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 3px;
+}
+
+header nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+header nav li {
+    display: inline;
+    margin-left: 40px;
+}
+
+header nav a {
+    color: #f5f5f5;
+    text-decoration: none;
+    font-weight: 400;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+}
+
+header nav a:hover {
+    color: #b8860b;
+}
+
+.nav-button {
+    background: #b8860b;
+    color: #1c1c1c !important;
+    padding: 8px 18px;
+    border-radius: 2px;
+    font-weight: 700;
+    transition: background-color 0.3s;
+}
+
+.nav-button:hover {
+    background: #daa520;
+}
+
+/* General Buttons */
+.button {
+    display: inline-block;
+    padding: 12px 35px;
+    text-decoration: none;
+    border: 1px solid #b8860b;
+    border-radius: 2px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.primary-button {
+    background: #b8860b;
+    color: #1c1c1c;
+}
+
+.primary-button:hover {
+    background: transparent;
+    color: #b8860b;
+}
+
+.secondary-button {
+    background: transparent;
+    color: #b8860b;
+}
+
+.secondary-button:hover {
+    background: #b8860b;
+    color: #1c1c1c;
+}
+
+/* Hero Section */
+.hero {
+    background-color: #1c1c1c;
+    text-align: center;
+    padding: 150px 0;
+    border-bottom: 5px double #333333;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h1 {
+    font-size: 72px;
+    margin-bottom: 10px;
+    color: #f5f5f5;
+}
+
+.hero p {
+    font-size: 22px;
+    margin-bottom: 50px;
+    font-weight: 300;
+    color: #aaaaaa;
+    letter-spacing: 1px;
+}
+
+/* Elements to animate on load */
+.animate-on-load {
+    opacity: 0;
+    animation: fadeIn 0.8s ease-out forwards;
+}
+
+.animate-on-load:nth-child(2) { animation-delay: 0.1s; }
+.animate-on-load:nth-child(3) { animation-delay: 0.2s; }
+.experience-card.animate-on-load { animation: fadeIn 0.6s ease-out forwards; }
+
+
+/* Experiences Section */
+.experiences {
+    padding: 80px 0;
+    background: #1c1c1c;
+    text-align: center;
+}
+
+.experiences h2 {
+    margin-bottom: 60px;
+}
+
+.experience-grid {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+.experience-card {
+    flex-basis: 300px;
+    text-align: left;
+    padding: 0; /* Removed padding to wrap image */
+    background: #2a2a2a;
+    border: 1px solid #333333;
+    transition: box-shadow 0.3s;
+    overflow: hidden; /* Contains the image */
+}
+
+.experience-card:hover {
+    box-shadow: 0 0 15px rgba(184, 134, 11, 0.6);
+}
+
+.experience-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.experience-card h3 {
+    color: #f5f5f5;
+    margin: 15px 15px 5px 15px;
+    text-transform: none;
+    letter-spacing: 0.5px;
+    font-size: 20px;
+}
+
+.experience-card p {
+    color: #cccccc;
+    font-size: 15px;
+    padding: 0 15px;
+}
+
+.experience-card .meta {
+    font-size: 12px;
+    color: #b8860b;
+    font-style: italic;
+    margin: 15px 15px 20px 15px;
+    padding: 0;
+    display: block;
+}
+
+/* Consultation and Testimonials Section */
+.consultation {
+    background: #1c1c1c;
+    padding: 80px 0;
+    border-top: 1px solid #333;
+}
+
+.consultation-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 60px;
+    text-align: left;
+}
+
+.consultation-form-wrap, .consultation-text {
+    flex: 1;
+    background: #2a2a2a;
+    padding: 30px;
+    border: 1px solid #333;
+}
+
+.consultation-text h2, .consultation-form-wrap h2 {
+    color: #f5f5f5;
+    margin-top: 0;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.consultation-text p.intro-text {
+    color: #cccccc;
+}
+
+.consultation-form input[type="text"],
+.consultation-form input[type="email"],
+.consultation-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #444444;
+    background-color: #1c1c1c;
+    color: #f5f5f5;
+    border-radius: 2px;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.consultation-form input::placeholder,
+.consultation-form textarea::placeholder {
+    color: #888888;
+}
+
+/* Client Voice Styling */
+.voice-subhead {
+    font-size: 24px;
+    color: #b8860b;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    text-transform: none;
+}
+
+.voice-quote {
+    padding: 20px;
+    margin: 0 0 20px 0;
+    border-left: 3px solid #b8860b;
+}
+
+.voice-quote p.quote-text {
+    font-size: 16px;
+    font-style: italic;
+    color: #cccccc;
+    position: relative;
+}
+
+.voice-quote footer {
+    margin-top: 10px;
+    display: block;
+    font-weight: 400;
+    color: #b8860b;
+    font-style: normal;
+    text-align: right;
+}
+
+/* Footer */
+footer {
+    background: #111111;
+    color: #999999;
+    text-align: center;
+    padding: 30px 0;
+    font-size: 14px;
+    border-top: 5px solid #333;
+}
+
+footer h3 {
+    font-size: 20px;
+    color: #f5f5f5;
+    margin-bottom: 10px;
+}
+
+footer a {
+    color: #f5f5f5;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+footer a:hover {
+    color: #b8860b;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 900px) {
+    .consultation-flex {
+        flex-direction: column;
+    }
+    .consultation-form-wrap, .consultation-text {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+    }
+    header nav ul {
+        margin-top: 15px;
+    }
+    .hero h1 {
+        font-size: 48px;
+    }
+    .experience-grid {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .experience-card {
+        flex-basis: 100%;
+        width: 100%;
+    }
+    .hero {
+        padding: 100px 0;
+    }
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="masterSheet.css">
+</head>
+<body>
+    <h1 class="main-heading">LOGIN</h1>
+    <div class="login-container">
+        <label for="email" >ENTER YOUR EMAIL</label>
+        <input type="text" id="email">
+        <span class="error"></span>
+        <label for="password" >PASSWORD</label>
+        <input type="password" id="password">
+        <span class="error"></span>
+        <button onclick="submitForm()" id="btnSubmit">LOGIN</button>
+        <a href="signup.html">Create an account</a>
+    </div>
+    <script>
+        function submitForm(){
+            const email = document.getElementById("email");
+            const emailValue = email.value.trim();
+            const errors = document.getElementsByClassName("error");
+            const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+            // Clear previous errors
+            for (let i = 0; i < errors.length; i++) {
+                errors[i].innerHTML = "";
+            }
+
+            var isValid = true;
+            
+            // --- 1. Email Validation ---
+            if(emailValue === ""){
+                errors[0].innerHTML="Required field";
+                isValid = false;
+            } else if(!emailPattern.test(emailValue)){
+                errors[0].innerHTML="Enter valid email";
+                isValid = false;
+            } else {
+                // --- 2. Local Storage Check (ADDITION) ---
+                const storedEmail = localStorage.getItem('userEmail');
+                
+                if (storedEmail) {
+                    // Check if the entered email matches the stored one
+                    if (emailValue !== storedEmail) {
+                        errors[0].innerHTML = "Email not found. Please sign up first.";
+                        isValid = false;
+                    }
+                } else {
+                    // This handles the case where no email was ever saved (user never signed up)
+                    errors[0].innerHTML = "No account found. Please sign up.";
+                    isValid = false;
+                }
+                // ------------------------------------------
+            }
+
+            // --- 3. Password Validation ---
+            const password = document.getElementById("password");
+            const valuePass = password.value.trim();
+            if(valuePass === ""){
+                errors[1].innerHTML="Required field";
+                isValid = false;
+            } else if(valuePass.length < 6){
+                errors[1].innerHTML="Entered password is short";
+                isValid = false;
+            }
+            
+            // --- 4. Submission Logic ---
+            if(isValid){
+                alert("LOGGED IN SUCCESSFUL!");
+                errors[0].innerHTML="";
+                errors[1].innerHTML="";
+
+                // Clear inputs after successful submission
+                email.value = "";
+                password.value="";
+            }
+            // If submission failed, you typically leave the input values so the user can correct them.
+        }
+    </script>
+</body>
+</html>

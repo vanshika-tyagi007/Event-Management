@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="masterSheet.css">
+</head>
+<body>
+    <h1 class="main-heading">SIGNUP</h1>
+    
+    <div class="login-container">
+        <label for="name" >ENTER YOUR NAME</label>
+        <input type="text" id="name">
+        <span class="error"></span>
+        <label for="email" >ENTER YOUR EMAIL</label>
+        <input type="text" id="email">
+        <span class="error"></span>
+        <label for="password" >CREATE PASSWORD</label>
+        <input type="password" id="password">
+        <span class="error"></span>
+        <button onclick="submitForm()" id="btnSubmit">SIGNUP</button>
+        <a href="index.html">Already have an account</a>
+    </div>
+    <script>
+        function submitForm(){
+            const errors = document.getElementsByClassName("error");
+            
+            // Clear previous errors and set validity flag
+            let isValid = true;
+            for (let i = 0; i < errors.length; i++) {
+                errors[i].innerHTML = "";
+            }
+
+            // Name validation
+            const nameInput = document.getElementById("name");
+            const name = nameInput.value.trim();
+            if(name === ""){ // Using strict equality
+                errors[0].innerHTML="Required field";
+                isValid = false;
+            }
+
+            // Email validation
+            const emailInput = document.getElementById("email");
+            const emailValue = emailInput.value.trim();
+            const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+            if(emailValue === ""){
+                errors[1].innerHTML="Required field";
+                isValid = false;
+            } else if(!emailPattern.test(emailValue)){
+                errors[1].innerHTML="Enter valid email";
+                isValid = false;
+            }
+
+            // Password validation (NOTE: Corrected ID from "pass" to "password")
+            const passwordInput = document.getElementById("password"); 
+            const valuePass = passwordInput.value.trim();
+            if(valuePass === ""){
+                errors[2].innerHTML="Required field";
+                isValid = false;
+            } else if(valuePass.length < 6){
+                errors[2].innerHTML="Entered password is short";
+                isValid = false;
+            }
+            
+            // Form submission logic and Local Storage addition
+            if(isValid){
+                // *** CODE ADDED TO STORE EMAIL IN LOCAL STORAGE ***
+                localStorage.setItem('userEmail', emailValue);
+                // ************************************************
+
+                alert("SIGNUP SUCCESSFUL!");
+                
+                // Clear inputs after successful submission
+                nameInput.value = "";
+                emailInput.value = "";
+                passwordInput.value = "";
+            } 
+            
+            // Original code to clear inputs (moved inside the if(isValid) block for better UX)
+            // If you want to clear inputs even on failure, you can move these lines outside the if(isValid) block.
+            /*
+            nameInput.value = ""
+            emailInput.value = "";
+            passwordInput.value="";
+            */
+        }
+    </script>
+</body>
+</html>
